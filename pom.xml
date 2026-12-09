@@ -17,8 +17,8 @@
     <artifactId>d3</artifactId>
     <packaging>jar</packaging>
     <version>2.0.3-SNAPSHOT</version>
-    <name>D3 Plugin</name>
-    <description>The JWebMP implementation for D3 Graphing</description>
+    <name>JWebMP D3 Plugin</name>
+    <description>JWebMP plugin for D3.js 7.x (npm d3, ISC): contributes the d3 npm dependency and the d3.min.js browser bundle to an Angular application</description>
     <url>https://github.com/JWebMP/D3</url>
     <issueManagement>
         <system>Github</system>
@@ -32,6 +32,11 @@
         <dependency>
             <groupId>com.jwebmp.plugins</groupId>
             <artifactId>typescript-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jwebmp.plugins</groupId>
+            <artifactId>angular</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -56,6 +61,16 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <argLine>--add-reads com.jwebmp.plugins.d3=com.jwebmp.core.angular --add-reads com.jwebmp.plugins.d3=tools.jackson.databind --add-exports com.jwebmp.core.angular/com.jwebmp.core.base.angular.services.compiler.setup=com.jwebmp.plugins.d3 --add-exports com.jwebmp.core.angular/com.jwebmp.core.base.angular.services.compiler.assets=com.jwebmp.plugins.d3</argLine>
+                    <systemPropertyVariables>
+                        <jwebmp.outputDirectory>${project.build.directory}/ng-output</jwebmp.outputDirectory>
+                    </systemPropertyVariables>
+                </configuration>
             </plugin>
         </plugins>
     </build>
